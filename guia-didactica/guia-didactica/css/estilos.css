@@ -1,0 +1,38 @@
+:root{--azul:#245c94;--verde:#2f7d68;--violeta:#4b3f99;--fondo:#f3f6fb;--linea:#d7deeb;--texto:#1f2940}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
+header{display:flex;align-items:center;gap:1rem;padding:.8rem 1.2rem;color:#fff;background:linear-gradient(100deg,var(--violeta),var(--azul))}
+header div{flex:1}header span{display:block;font-size:.9rem}
+progress{display:block;width:100%;height:10px;accent-color:var(--verde)}
+header progress{width:180px;accent-color:#8fe0c8}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr)}
+nav{background:#fff;border-right:1px solid var(--linea);padding:1rem;min-height:calc(100vh - 75px)}
+nav h2{font-size:.95rem;color:var(--violeta);margin:1rem 0 .3rem}
+nav a{display:block;padding:.45rem .7rem;border-radius:6px;color:inherit;text-decoration:none}
+nav a:hover{background:var(--fondo)}
+nav a[aria-current]{background:#e7e4fa;color:var(--violeta);font-weight:600}
+main{padding:1.5rem;max-width:920px;width:100%;margin:auto}
+h1{margin:0;line-height:1.25}
+#etapas{display:flex;list-style:none;padding:0;gap:4px}
+#etapas li{flex:1;text-align:center;border-bottom:5px solid var(--linea);font-size:.9rem}
+#etapas li.activa{border-color:var(--verde);font-weight:700}
+.sesion{display:block;margin-bottom:1rem}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+section{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:1rem 1.2rem;margin-bottom:.8rem}
+.tarjetas section{border-top:4px solid var(--verde)}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem}
+.check{display:flex;gap:.6rem;margin:.5rem 0}.check input{width:18px;height:18px;flex:none;margin-top:4px}
+textarea{width:100%;min-height:130px;padding:.6rem;font:inherit;border:1px solid var(--linea);border-radius:6px}
+button,.btn{font:inherit;background:var(--azul);color:#fff;border:0;border-radius:6px;padding:.45rem 1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.peligro{background:#a33b4a;margin-top:1.5rem}
+:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+pre,.respuesta{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fondo);padding:.8rem;border-radius:6px}
+fieldset{border:0;padding:0;margin:0 0 1rem}
+.bien{color:var(--verde)}.mal{color:#a33b4a}
+#menuBtn{display:none}
+@media(max-width:760px){
+ header{flex-wrap:wrap}header label,header progress{width:100%}
+ #menuBtn{display:block;border:1px solid #fff;background:transparent}
+ .layout{display:block}nav{display:none;min-height:0}nav.abierto{display:block}main{padding:1rem}
+}
+@media print{header,nav,#etapas,.sesion,button,#aviso{display:none!important}.layout{display:block}section{break-inside:avoid}}
